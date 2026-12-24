@@ -1,39 +1,42 @@
 # Architecture
 
-An App Router project exported to static HTML. Every page is written during the build with its full text.
+A single-page App Router app exported to static HTML. All data comes from a local module.
 
 ## Folder structure
 
 ```text
 BitRecruit-Platform-NextJS/
-├── src/
-│   ├── app/            addresses: (en) and (pl) with their own layouts, sitemap, robots, llms.txt, 404
-│   ├── content/        texts of the pages in both languages
-│   ├── lib/            logic without the interface: match, filters, search, pay, tracker, addresses, metadata
-│   └── components/     pages and tools
-│       └── ui/         the control set: button, select, menu, combobox, fields, dialog, toast, icons
-├── tests/              unit tests, a check of the export, a browser check
-├── scripts/            local server, pictures, font
-└── docs/seo.md         which page answers which search
+├── .github/workflows/deploy.yml
+├── public/                     CNAME, icons, logos, sw.js, pwa.js, a11y panel, sitemap
+└── src/
+    ├── app/                    layout, page, error, not-found, icons, fonts
+    ├── components/
+    │   ├── Filters/            sidebar filter panel
+    │   ├── Header/  Hero/      navigation and landing hero
+    │   ├── JobOffers/          offer list
+    │   ├── JobOffer/           single offer card
+    │   ├── JobOffersGrid/      grid/list toggle
+    │   ├── JobOffersHeader/    sorting and layout controls
+    │   ├── JobOfferSalary/     salary display
+    │   └── JobOffersPagination/
+    ├── css/                    global SCSS, Mantine theme CSS, devicon
+    ├── data/mockData.ts        the 48 offers, technologies, categories, filter/sort/page logic
+    ├── fonts/                  self-hosted fonts and licences
+    ├── providers/              JobOffersContext, ThemeRegistry (Mantine theme)
+    ├── services/               jobOffersService.ts (data access over mockData)
+    └── utils/                  offer helpers, query params, technology metadata, uuid
 ```
 
 ## Data flow
 
 ```mermaid
 flowchart LR
-  O[lib/offers.ts: sample offers] --> M[lib/match.ts: match against skills]
-  S[(localStorage: skills, applications, comparison)] --> M
-  M --> B[Board on the home page]
-  M --> L[Offer list]
-  M --> D[Offer page]
-  U[Address of the page] <--> F[lib/filters.ts]
-  F --> L
-  S --> T[Application tracker]
+  U[URL query string] --> C[JobOffersContext]
+  F[Filters / sort / pagination UI] -->|router.push| U
+  C --> S[jobOffersService.getJobOffers]
+  S --> M[mockData.getStaticJobOffers: filter, sort, paginate]
+  M --> C
+  C --> L[JobOffers list / grid]
 ```
 
-## Key design points
-
-- **State in the browser.** Skills, applications and the comparison are small stores over `localStorage`, read with `useSyncExternalStore`, so tabs stay in step.
-- **One source for the match.** Required skills weigh twice as much as welcome ones. The board, the list and the offer page all use `src/lib/match.ts`.
-- **Native popups and windows.** Popups use the Popover API, windows use `<dialog>`.
-- **Ages instead of dates.** Sample offers have an age in days, so they never look a year old. Their pages are kept out of search results.
+`JobOffersContext` reads the query string after hydration (not with `useSearchParams`) and writes changes back with `router.push(..., { scroll: false })`. `jobOffersService.ts` whitelists the accepted query parameters (`page`, `items`, `sort`, `order`, `by_technology`, `by_category`, `by_seniority`, `by_salary` and others).
