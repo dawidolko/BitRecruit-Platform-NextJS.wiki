@@ -8,13 +8,9 @@ No. All 48 offers live in `src/data/mockData.ts`, and filtering, sorting and pag
 
 Not today. The variable is in `.env.example` and the workflow, but the service layer (`src/services/jobOffersService.ts`) only calls the mock dataset.
 
-### The README mentions Zustand, React Query and react-world-flags. Where are they?
-
-They are not dependencies in `package.json` and are not imported in `src/`. State is held in a React context (`src/providers/JobOffersContext`). The README badge also says Next.js 13.5, while `package.json` pins Next.js 16.4.2.
-
 ### Which Node version do I need?
 
-Node 20.9 or newer, because Next.js 16.4.2 requires it. The README's "Node 18+" is out of date.
+Node 20.9 or newer, because Next.js 16.4.2 requires it.
 
 ### Why does the build succeed with type errors?
 

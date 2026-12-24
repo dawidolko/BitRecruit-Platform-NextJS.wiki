@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 20.9 or newer. The README says Node 18+, but the installed Next.js 16.4.2 requires `>=20.9.0`; the deploy workflow uses Node 20.
+- Node.js 20.9 or newer. Next.js 16.4.2 requires it; the deploy workflow uses Node 20.
 - npm
 
 ## Clone and install
