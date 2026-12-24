@@ -1,6 +1,7 @@
 ### [[BitRecruit-Platform-NextJS|Home]]
 
 - [[Home|Home]]
+- [Features](https://github.com/dawidolko/BitRecruit-Platform-NextJS/wiki/Home#features)
 - [[Getting Started|Getting-Started]]
 - [[Architecture|Architecture]]
 - [[Deployment|Deployment]]
