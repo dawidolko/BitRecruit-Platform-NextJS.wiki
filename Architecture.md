@@ -40,3 +40,5 @@ flowchart LR
 ```
 
 `JobOffersContext` reads the query string after hydration (not with `useSearchParams`) and writes changes back with `router.push(..., { scroll: false })`. `jobOffersService.ts` whitelists the accepted query parameters (`page`, `items`, `sort`, `order`, `by_technology`, `by_category`, `by_seniority`, `by_salary` and others).
+
+![The job offers listing with filters, salary info and grid/list views](https://raw.githubusercontent.com/dawidolko/BitRecruit-Platform-NextJS/main/docs/screenshots/offers.webp)

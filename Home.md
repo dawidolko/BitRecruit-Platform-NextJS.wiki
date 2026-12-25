@@ -1,5 +1,7 @@
 # BitRecruit
 
+![BitRecruit: a picture of the project above a band with its logo, its name and bitrecruit.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/BitRecruit-Platform-NextJS/images/banner.jpg)
+
 BitRecruit is a front-end-only IT job board built with Next.js and Mantine. It ships with a built-in dataset of 48 job offers in `src/data/mockData.ts`, so the whole app runs in the browser with no server. It is exported as a static site and served by GitHub Pages.
 
 **Live site:** https://bitrecruit.dawidolko.pl
@@ -12,6 +14,8 @@ BitRecruit is a front-end-only IT job board built with Next.js and Mantine. It s
 - Filters and paging are kept in the URL query string.
 - Dark emerald-cyan theme, responsive layout.
 - Installable as a PWA (`public/sw.js`) and an accessibility panel on every page.
+
+![The BitRecruit home page with the hero section and call to action](https://raw.githubusercontent.com/dawidolko/BitRecruit-Platform-NextJS/main/docs/screenshots/home.webp)
 
 ## Tech stack
 
